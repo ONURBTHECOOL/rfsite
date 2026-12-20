@@ -1,3 +1,6 @@
 {
-    "livePreview.defaultPreviewPath": "/search/index.html"
+    "livePreview.defaultPreviewPath": "/search/index.html",
+    "githubPullRequests.ignoredPullRequestBranches": [
+        "main"
+    ]
 }
