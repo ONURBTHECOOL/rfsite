@@ -24,8 +24,10 @@ function filterResults() {
     noResults.hidden = !query || matches !== 0;
 }
 
-searchInput.value = "";
-window.history.replaceState({}, "", window.location.pathname);
+function loadQueryFromUrl() {
+    searchInput.value = new URLSearchParams(window.location.search).get("q") || "";
+    filterResults();
+}
 
 searchInput.addEventListener("input", filterResults);
 searchForm.addEventListener("submit", (event) => {
@@ -41,10 +43,6 @@ searchForm.addEventListener("submit", (event) => {
     filterResults();
 });
 
-window.addEventListener("pageshow", () => {
-    searchInput.value = "";
-    window.history.replaceState({}, "", window.location.pathname);
-    filterResults();
-});
+window.addEventListener("pageshow", loadQueryFromUrl);
 
-filterResults();
+loadQueryFromUrl();
