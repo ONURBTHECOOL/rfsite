@@ -1,0 +1,19 @@
+img, picture, picture img, .image, [role="img"] {
+    width: 50% !important;
+}
+
+p, h1, h2 {
+    text-align: center !important;
+}
+
+*, *::before, *::after {
+    animation: none !important;
+    animation-name: none !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+}
