@@ -14,7 +14,9 @@ function filterResults() {
         }
 
         const searchableText = `${link.textContent} ${link.dataset.search}`.toLowerCase();
-        const isMatch = searchableText.includes(query);
+        const isMatch = link.dataset.exactSearch !== undefined
+            ? query === link.dataset.exactSearch.toLowerCase()
+            : searchableText.includes(query);
         link.hidden = !isMatch;
         if (isMatch) matches++;
     });
